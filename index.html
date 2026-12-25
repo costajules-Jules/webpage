@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Projects of Jules</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A workbench of projects by Jules: broadcast tools, lighting, event games, simulators, GPS instruments and more.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#12201b;--dim:#4d5f58;--line:#d3ddd8;--field:#eef4f1;--mat:#0b5a43;--mat2:#0f6b50;--sun:#ffd23f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1613;--ink:#eaf3ef;--dim:#a3b8af;--line:#2a3d36;--field:#14231e;--mat:#083d2e;--mat2:#0b4c39}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1613;--ink:#eaf3ef;--dim:#a3b8af;--line:#2a3d36;--field:#14231e;--mat:#083d2e;--mat2:#0b4c39}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ff8a1f;outline-offset:2px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="page">
+
+<style>
+.mat{background-color:var(--mat);background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;color:#fff}
+.bar{display:flex;justify-content:flex-end;gap:10px;padding-top:16px}
+.bar button,.again{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:6px;border:2px solid #fff;background:var(--mat);color:#fff;font-weight:600}
+.bar button:hover{background:#fff;color:#0b3d2e}
+.bar .quit{background:#c8202b}
+.bar .quit:hover{background:#fff;color:#c8202b}
+.bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(16px,3vw,48px);align-items:center;padding-block:20px 44px}
+.hero h1{font-size:clamp(38px,5.4vw,68px);font-weight:700}
+.hero p{font-size:clamp(17px,1.6vw,20px);margin-top:18px;max-width:36ch}
+.hero .n{margin-top:22px;font-weight:600;color:var(--sun)}
+.bench{width:100%;height:auto;display:block}
+.bench text{font:600 24px "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;fill:#fff;text-anchor:middle}
+.bench a{cursor:pointer}
+.bench a:hover text,.bench a:focus text{fill:var(--sun)}
+.wire{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
+.sig{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 46;animation:sig 2.2s linear infinite}
+.led{animation:led 1.1s steps(2,jump-none) infinite}
+.turn{animation:turn 14s linear infinite}
+@keyframes sig{to{stroke-dashoffset:-94}}
+@keyframes led{from{opacity:.25}to{opacity:1}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-block:12px 28px}.hero p{max-width:52ch;margin-top:12px}.hero .n{margin-top:10px}}
+@media(max-width:560px){.bench text{font-size:30px}}
+</style>
+<header class="mat" id="top">
+ <div class="in">
+  <div class="bar">
+   <button id="full" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg><span>Click to fullscreen</span></button>
+   <button id="quit" class="quit" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.5 6.5a8 8 0 1 0 11 0"/></svg>QUIT</button>
+  </div>
+  <div class="hero">
+   <div>
+    <h1>The Projects of Jules</h1>
+    <p>Getting computers to talk to the real world: cameras, lights, buzzers, boats, bicycles and one very tidy multimeter.</p>
+    <p class="n"><span id="total">56</span> projects on the bench. Follow a wire to its group.</p>
+   </div>
+   <svg class="bench" viewBox="0 0 760 566" role="group" aria-label="A Nano board wired to eight groups of projects">
+    <g stroke="rgba(0,0,0,.28)" transform="translate(4 6)">
+     <path class="wire" d="M95 150V186H270V236M285 150V206H330V236M475 150V206H430V236M665 150V186H490V236M95 410V376H270V326M285 410V356H330V326M475 410V356H430V326M665 410V376H490V326"/>
+    </g>
+    <path class="wire" stroke="#ff5a4e" d="M95 150V186H270V236"/><path class="wire" stroke="#ffd23f" d="M285 150V206H330V236"/>
+    <path class="wire" stroke="#ff9a3c" d="M475 150V206H430V236"/><path class="wire" stroke="#8fe05a" d="M665 150V186H490V236"/>
+    <path class="wire" stroke="#63c8ff" d="M95 410V376H270V326"/><path class="wire" stroke="#d9a7ff" d="M285 410V356H330V326"/>
+    <path class="wire" stroke="#f4f4ee" d="M475 410V356H430V326"/><path class="wire" stroke="#ff9ec4" d="M665 410V376H490V326"/>
+    <path class="sig" d="M270 236V186H95V150M330 236V206H285V150M430 236V206H475V150M490 236V186H665V150M270 326V376H95V410M330 326V356H285V410M430 326V356H475V410M490 326V376H665V410"/>
+
+    <g><!-- board -->
+     <rect x="236" y="240" width="300" height="98" rx="6" fill="rgba(0,0,0,.3)"/>
+     <rect x="230" y="232" width="300" height="98" rx="6" fill="#1667b0"/><rect x="230" y="232" width="300" height="5" rx="2" fill="#4b97d8"/>
+     <path d="M246 244H518M246 318H518" stroke="#f0c755" stroke-width="10" stroke-dasharray="10 8"/>
+     <path d="M246 244H518M246 318H518" stroke="#1a2430" stroke-width="4" stroke-dasharray="4 14" stroke-dashoffset="-3"/>
+     <rect x="212" y="260" width="52" height="42" rx="3" fill="#c9d1d6"/><rect x="212" y="260" width="52" height="8" fill="#eef2f4"/><rect x="212" y="292" width="52" height="10" fill="#99a5ac"/>
+     <g transform="rotate(45 368 281)"><rect x="344" y="257" width="48" height="48" rx="2" fill="#1b2026"/><path d="M344 257h48v7h-48z" fill="#39424c"/><circle cx="352" cy="297" r="3" fill="#7d8894"/></g>
+     <rect x="432" y="270" width="20" height="22" rx="2" fill="#dbe1e5"/><circle cx="442" cy="281" r="6" fill="#30373e"/>
+     <rect class="led" x="478" y="264" width="12" height="7" fill="#ff5347"/><rect x="478" y="278" width="12" height="7" fill="#66ff8a"/><rect x="478" y="292" width="12" height="7" fill="#ffd23f"/>
+     <text x="300" y="289" style="font-size:20px">NANO</text>
+    </g>
+
+    <a href="#broadcast"><rect x="10" y="0" width="172" height="152" fill="transparent"/><text x="95" y="26">Broadcast</text>
+     <g transform="translate(95 96)"><path d="M-14 34L-34 54M6 34L26 54" stroke="#222b30" stroke-width="7"/><rect x="-48" y="-26" width="76" height="60" rx="7" fill="#39454d"/><path d="M-48 14h76v13a7 7 0 0 1-7 7h-62a7 7 0 0 1-7-7z" fill="#263037"/><path d="M28-14L54-26V34L28 22z" fill="#1b2328"/><rect x="-38" y="-16" width="40" height="28" rx="3" fill="#8fd6ff"/><path d="M-38 6L-22-6L-10 4L2-4V9a3 3 0 0 1-3 3h-34a3 3 0 0 1-3-3z" fill="#2f8a57"/><rect x="-34" y="-42" width="44" height="12" rx="6" fill="#263037"/><circle class="led" cx="18" cy="-14" r="6" fill="#ff4338"/></g></a>
+    <a href="#lighting"><rect x="200" y="0" width="172" height="152" fill="transparent"/><text x="285" y="26">Lighting</text>
+     <g transform="translate(285 96)"><path d="M-4-12L-56 50H36z" fill="#ffe27a" opacity=".55"/><path d="M2-14L-20 50H28z" fill="#fff3b8" opacity=".7"/><g transform="rotate(14)"><path d="M-30-6A34 34 0 0 1 30-6" fill="none" stroke="#1b2328" stroke-width="6"/><path d="M-20-42h40l6 42h-52z" fill="#39454d"/><path d="M4-42h16l6 42H4z" fill="#263037"/><rect x="-29" y="-3" width="58" height="9" rx="3" fill="#ffd23f"/></g></g></a>
+    <a href="#events"><rect x="390" y="0" width="172" height="152" fill="transparent"/><text x="475" y="26">Event games</text>
+     <g transform="translate(475 98)"><circle r="54" fill="#7a4310"/><g class="turn"><circle r="48" fill="#fff4dc"/><circle r="24" fill="none" stroke="#e5342b" stroke-width="48" stroke-dasharray="18.85 56.55"/><circle r="24" fill="none" stroke="#1d7fd0" stroke-width="48" stroke-dasharray="18.85 56.55" stroke-dashoffset="-37.7"/></g><circle r="12" fill="#ffd23f"/><circle r="5" fill="#7a4310"/><path d="M-10-60h20L0-38z" fill="#fff"/></g></a>
+    <a href="#arcade"><rect x="580" y="0" width="172" height="152" fill="transparent"/><text x="665" y="26">Arcade</text>
+     <g transform="translate(665 100)"><path d="M-52 12C-40-8-12-12 8-4L26-14C24-32 50-36 54-18L66-12L53-7C48 14 24 30-4 28C-26 28-40 22-52 12z" fill="#7a5636"/><path d="M-52 12C-30 20 20 22 51-2C44 18 22 30-4 28C-26 28-40 22-52 12z" fill="#573a22"/><path d="M25-14C24-32 50-36 54-18C54-8 44-3 34-3z" fill="#157a4b"/><path d="M54-19L68-12L53-7z" fill="#ffb13b"/><circle cx="43" cy="-20" r="3" fill="#fff"/><path d="M-16-2C-30-30-26-44-40-52C-6-50 12-28 12 2z" fill="#a47c54"/><path d="M-16-2C-24-20-24-32-32-44C-10-36 0-18 0 0z" fill="#5da9e0"/></g></a>
+    <a href="#simulators"><rect x="10" y="408" width="172" height="156" fill="transparent"/><text x="95" y="556">Simulators</text>
+     <g transform="translate(95 464) rotate(-12)"><path d="M-52-8L-44-32L-34-30L-28-6z" fill="#c8202b"/><path d="M-56-6H20C44-6 52 2 52 8C52 16 36 18 20 18H-14C-34 16-50 6-56-6z" fill="#f4f4ee"/><path d="M-52 0C-40 8-20 12 52 8C52 16 36 18 20 18H-14C-34 16-48 8-52 0z" fill="#c4ccd0"/><path d="M-6-8C0-22 18-22 26-6z" fill="#63c8ff"/><path d="M-20 4H22L6 36H-24z" fill="#e5342b"/><path d="M-22 26L10 28L6 36H-24z" fill="#a81720"/><rect x="52" y="-18" width="5" height="50" rx="2.5" fill="#6b4524"/></g></a>
+    <a href="#gps"><rect x="200" y="408" width="172" height="156" fill="transparent"/><text x="285" y="556">GPS and road</text>
+     <g transform="translate(285 466)"><circle r="54" fill="#cfd6da"/><circle r="47" fill="#14191d"/><path d="M-26 26A37 37 0 1 1 26 26" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="2.5 11.7"/><path d="M30-21A37 37 0 0 1 26 26" fill="none" stroke="#ff4338" stroke-width="7"/><path d="M-6 6L24-24L6 6z" fill="#ff9a3c"/><circle r="8" fill="#e6eaec"/></g></a>
+    <a href="#instruments"><rect x="390" y="408" width="172" height="156" fill="transparent"/><text x="475" y="556">Instruments</text>
+     <g transform="translate(475 466)"><rect x="-38" y="-56" width="76" height="114" rx="10" fill="#ffc21a"/><path d="M22-56h6a10 10 0 0 1 10 10V48a10 10 0 0 1-10 10h-6z" fill="#d99a00"/><rect x="-30" y="-48" width="60" height="98" rx="5" fill="#2a3137"/><rect x="-24" y="-42" width="48" height="28" rx="2" fill="#cfe3c8"/><path d="M-18-22v-13M-10-35h8v6h-8v7h8M4-35v7h8M12-35v13" stroke="#17251a" stroke-width="3" fill="none"/><circle cy="12" r="16" fill="#4b565e"/><path d="M0 12L9 0" stroke="#fff" stroke-width="4"/><circle cx="-14" cy="40" r="5" fill="#e5342b"/><circle cx="14" cy="40" r="5" fill="#0b0e10"/></g></a>
+    <a href="#home"><rect x="580" y="408" width="172" height="156" fill="transparent"/><text x="665" y="556">At home</text>
+     <g transform="translate(665 470)"><path d="M20-34L46-58" stroke="#dfe5e8" stroke-width="4"/><rect x="-54" y="-34" width="108" height="76" rx="12" fill="#e0557f"/><path d="M-54 22h108v8a12 12 0 0 1-12 12h-84a12 12 0 0 1-12-12z" fill="#b2355c"/><circle cx="-22" cy="4" r="24" fill="#fff0f4"/><circle cx="-22" cy="4" r="17" fill="#5a1730"/><circle cx="-22" cy="4" r="6" fill="#e0557f"/><rect x="12" y="-20" width="32" height="16" rx="3" fill="#fff0f4"/><path d="M30-20v16" stroke="#e5342b" stroke-width="3"/><circle cx="20" cy="14" r="7" fill="#fff0f4"/><circle cx="38" cy="14" r="7" fill="#fff0f4"/></g></a>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<style>
+.fav{padding-block:clamp(36px,5vw,68px)}
+.fav h2,.grp h2{font-size:clamp(30px,3.6vw,46px);font-weight:700}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:26px}
+.three svg{width:100%;height:auto;display:block;border-radius:8px;background:var(--mat)}
+.three h3{font-size:27px;margin:16px 0 8px}
+.three p{color:var(--dim)}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr);gap:32px}}
+</style>
+<section class="fav"><div class="in">
+ <h2>My three favourites</h2>
+ <div class="three">
+  <article>
+   <svg viewBox="0 0 360 220" role="img" aria-label="A meter reading passing into a calculator">
+    <rect x="28" y="22" width="122" height="176" rx="12" fill="#ffc21a"/><rect x="38" y="32" width="102" height="156" rx="6" fill="#2a3137"/><rect x="46" y="40" width="86" height="50" rx="3" fill="#dcebd6"/><text x="89" y="75" text-anchor="middle" font-family="monospace" font-weight="700" font-size="24" fill="#17251a">4.972</text><circle cx="89" cy="132" r="27" fill="#4b565e"/><path d="M89 132L106 114" stroke="#fff" stroke-width="5"/><circle cx="58" cy="175" r="6" fill="#e5342b"/><circle cx="120" cy="175" r="6" fill="#0b0e10"/>
+    <path d="M156 65H200" stroke="#ff5a4e" stroke-width="6" stroke-dasharray="4 10" stroke-linecap="round"/><path d="M198 53L216 65L198 77z" fill="#ff5a4e"/>
+    <rect x="222" y="22" width="114" height="176" rx="12" fill="#ffc21a"/><rect x="232" y="32" width="94" height="156" rx="6" fill="#2a3137"/><rect x="240" y="40" width="78" height="32" rx="3" fill="#dcebd6"/><text x="312" y="63" text-anchor="end" font-family="monospace" font-weight="700" font-size="19" fill="#17251a">4.972</text>
+    <path d="M242 90H318M242 112H318M242 134H318M242 156H318M242 176H318" stroke="#dfe5e8" stroke-width="13" stroke-dasharray="15 5.2"/><path d="M303 90h15M303 112h15M303 134h15M303 156h15M303 176h15" stroke="#ff9a3c" stroke-width="13"/>
+   </svg>
+   <h3>Fluke 289 CalcMeter</h3><p>The meter's infrared port feeds live readings to a 289-style display, with a matching calculator beside it. One action drops the reading into the calculator, so nothing is copied by hand.</p>
+  </article>
+  <article>
+   <svg viewBox="0 0 360 220" role="img" aria-label="A song waveform above three camera lanes with one shot live">
+    <rect x="16" y="16" width="328" height="188" rx="8" fill="#12201b"/>
+    <path id="wave" stroke="#63c8ff" stroke-width="3" d=""/>
+    <g font-family="Barlow,Arial,sans-serif" font-weight="600" font-size="14" fill="#fff"><text x="28" y="119">W/S</text><text x="28" y="150">Guitar</text><text x="28" y="181">Drums</text></g>
+    <path d="M78 114H332M78 145H332M78 176H332" stroke="#2a3d36" stroke-width="22"/>
+    <path d="M84 114h56M250 114h74" stroke="#4e8f77" stroke-width="22"/><path d="M144 145h66" stroke="#e5342b" stroke-width="22"/><path d="M214 176h34" stroke="#4e8f77" stroke-width="22"/>
+    <text x="164" y="150" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-weight="600" font-size="14" fill="#fff">LIVE</text>
+    <path d="M186 26V196" stroke="#ffd23f" stroke-width="3"/><path d="M178 22h16l-8 12z" fill="#ffd23f"/>
+   </svg>
+   <h3>CuePlot</h3><p>An idea from the 1980s, now working. Shots are marked on a song's waveform, then up to 8 camera operators get a countdown on their own phones and a red screen while they are live.</p>
+  </article>
+  <article>
+   <svg viewBox="0 0 360 220" role="img" aria-label="A camera hanging from two cords between two winches">
+    <path d="M44 204V44M316 204V44" stroke="#c4ccd0" stroke-width="8"/><path d="M22 204h44M294 204h44" stroke="#c4ccd0" stroke-width="8"/>
+    <path d="M44 40L166 112M316 40L194 112" stroke="#ffd23f" stroke-width="3"/>
+    <circle cx="44" cy="40" r="17" fill="#ff9a3c"/><circle cx="44" cy="40" r="7" fill="#5a2c05"/><circle cx="316" cy="40" r="17" fill="#ff9a3c"/><circle cx="316" cy="40" r="7" fill="#5a2c05"/>
+    <path d="M90 158Q180 84 276 146" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/><circle cx="90" cy="158" r="7" fill="#fff"/><circle cx="276" cy="146" r="7" fill="#fff"/>
+    <rect x="152" y="108" width="56" height="36" rx="5" fill="#222b30"/><rect x="152" y="108" width="56" height="8" rx="4" fill="#4b565e"/><circle cx="180" cy="133" r="16" fill="#39454d"/><circle cx="180" cy="133" r="9" fill="#63c8ff"/><circle cx="176" cy="129" r="3" fill="#fff"/><circle cx="200" cy="122" r="3.5" fill="#ff4338"/>
+   </svg>
+   <h3>2D Cable Cam</h3><p>Two winches fly a camera on Dyneema cord. A web page and joystick drive it, with travel limits and smooth moves between stored points. It is the basis for a four-winch 3D version.</p>
+  </article>
+ </div>
+</div></section>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--mat);color:#fff}
+.tools .in{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;padding-block:11px}
+.tools input[type=search]{flex:1 1 240px;max-width:440px;height:46px;font-size:17px;padding:0 14px;border:0;border-radius:6px;background:#fff;color:#12201b}
+.tools label.c{display:inline-flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+.tools input[type=checkbox]{width:22px;height:22px;accent-color:#ffd23f}
+#count{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.tools input[type=search]{flex-basis:100%;max-width:none}}
+.grp{padding-block:clamp(34px,4.6vw,62px)}
+.grp:nth-child(even){background:var(--field)}
+.grp .in{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:22px clamp(24px,4vw,56px)}
+@media(min-width:961px){.hd{position:sticky;top:104px;align-self:start}}
+.hd p{color:var(--dim);margin-top:12px;max-width:44ch}
+.plug{display:flex;align-items:center;margin-bottom:16px;height:16px}
+.plug i{height:9px;width:92px;background:var(--w);border-radius:5px 0 0 5px}
+.plug b{height:16px;width:30px;background:var(--ink);border-radius:3px}
+.plug u{height:5px;width:14px;background:#d9a92c}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(20px,3vw,40px);align-content:start}
+.list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px}
+.ic{width:56px;height:56px;border-radius:8px;background:var(--w);color:#12201b;padding:11px}
+.ic svg{display:block;width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.list h3{font-size:23px;margin-top:2px}
+.list p{margin-top:5px}
+.list .t{color:var(--dim);font-size:15px;margin-top:6px}
+.list .t b{color:var(--ink);font-weight:600}
+.list a{font-weight:600;text-underline-offset:3px}
+#none{padding-block:70px;text-align:center;font-size:20px}
+@media(max-width:960px){.grp .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.list{grid-template-columns:minmax(0,1fr)}.list li{gap:14px}}
+</style>
+<main>
+ <div class="tools"><div class="in" role="search">
+  <input type="search" id="q" placeholder="Search projects, e.g. DMX or quiz" aria-label="Search projects" autocomplete="off">
+  <label class="c"><input type="checkbox" id="hw">Uses custom hardware</label>
+  <span id="count" aria-live="polite"></span>
+ </div></div>
+ <div id="groups"></div>
+ <p id="none" class="in" hidden>Nothing on the bench matches that. Try a shorter word.</p>
+</main>
+
+<style>
+.end{padding-block:clamp(40px,5vw,72px)}
+.end .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(28px,6vw,90px);align-items:end}
+.end h2{font-size:clamp(30px,3.6vw,46px)}
+.end p{margin-top:14px;max-width:60ch;font-size:18px}
+.end dl{margin:0;display:grid;gap:14px}.end dt{font-size:15px;opacity:.85}.end dd{margin:0;font-size:22px;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:760px){.end .in{grid-template-columns:minmax(0,1fr)}}
+#off{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;padding:24px}
+#off h2{font-size:40px}
+</style>
+<footer class="mat end"><div class="in">
+ <div><h2>It started with one chip</h2>
+ <p>My first interfacing project was a serial analog-to-digital converter, driven from GW-BASIC with INP and OUT on printer port 3BC. Interfacing has been my thing ever since. It is the reason I got interested in computers at all.</p></div>
+ <dl><div><dt>Email Jules</dt><dd><a href="mailto:costajules@gmail.com">costajules@gmail.com</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+27823721750">+27 (0)82 372-1750</a></dd></div></dl>
+</div></footer>
+</div>
+
+<div id="off" class="mat" hidden><h2>Everything is stopped</h2><p>You can close this tab now.</p><button class="again" id="again" type="button">Start again</button></div>
+
+<script>
+{
+// Each project: [name, description, made with, status, custom hardware 1/0, icon path, optional link]
+const G=[
+["broadcast","Broadcast and show","#ff7d72","Tools for the gallery, the studio floor and the outside broadcast.",[
+["CuePlot","Cues up to 8 camera operators from a song's waveform. Its relay board can switch the vision mixer too.","Node.js, phones, Arduino relay board","Working",1,"M2 12h2l2-6 3 12 3-15 3 15 3-12 2 6h2"],
+["J-Prompt","Teleprompter with a mirrored prompt screen, a gallery feed and a control screen. A footswitch lets presenters run it alone. A Voice Assist version that follows the reader's speech is planned.","Multi-screen, hand controller, footswitch","Working",1,"M3 4h18v12H3zM12 16v4M8 20h8M7 8h10M7 12h6"],
+["TallyLAN","Turns phones into camera tally lights. Scan one QR code, pick a camera, and the screen goes red when it is live.","Arduino Nano on mixer GPIO, phones","In progress",1,"M7 2h10v20H7zM11 19h2M12 7a3 3 0 1 0 .1 0"],
+["NeoSync","A continuous clapper board: a light circles 24 LEDs once a second, then flashes and peeps at the top. Used to sync cameras and replay before live cricket.","Arduino, LED ring, battery, web version","In use",1,"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2M12 9a3 3 0 1 0 .1 0"],
+["VL-Ident","Makes line-up tone and a spoken ident, so engineers know which incoming outside-broadcast line is which.","Web page","Built",0,"M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"],
+["LTC Station","Generates and reads timecode at the standard frame rates, with a loop-back test that names the format.","Web page","In progress",0,"M2 6h20v12H2zM6 10v4M10 10v4M12 11v.1M12 14v.1M15 10v4M19 10v4"],
+["CamPilot Due","Live video and pan/tilt for two Wi-Fi security cameras on one page.","Node.js, ffmpeg, Wi-Fi cameras","Working",0,"M3 7h11v9H3zM14 10l5-3v9l-5-3M8 19v2M5 21h6M7 11.500h3"],
+["SkoRpIoN-JS Presentation Station","An 8 by 6 matrix of audio playout pads, with fader start over MIDI, playlist mode and saved shows.","Web page, MIDI","Built",0,"M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"],
+["Cable Cam","The two-winch version is complete. Next is a four-winch 3D version with a plan view and a height slider.","Arduino Nano, then ESP32 with RS485","Version 1 working",1,"M2 3l8 9M22 3l-8 9M8 12h8v6H8zM12 14a1.500 1.500 0 1 0 .1 0"],
+["MIDI over RS485","Carries MIDI much further than a MIDI cable can, with the far end powered down the same cable.","Arduino Pro Micro and Nano","Design stage",1,"M12 3a9 9 0 1 0 .1 0M7 12v.1M8.500 8.500v.1M12 7v.1M15.500 8.500v.1M17 12v.1M10 21v-2h4v2"]]],
+["lighting","Lighting","#ffd23f","Consoles, receivers and drivers that speak DMX.",[
+["Quantum Lux 512Lx","A 512-channel DMX lighting console in a web page: a full universe.","WebSerial, USB to RS485","Working",1,"M5 3v18M12 3v18M19 3v18M3 8h4M10 15h4M17 6h4"],
+["Sound to Light","Plays an audio playlist and drives DMX lamps from the music. Fixtures and colour channels are mappable.","Web page, USB to RS485","Working",1,"M9 17V5l10-2v12M9 17a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM19 15a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"],
+["16-channel LED dimmer","Dims LED strips from standard DMX.","Arduino Nano, PWM board, FET outputs","Working",1,"M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 4H9c0-2 0-3-1-4z"],
+["DMX relay receivers","Switch relays from DMX channels, in 1, 2, 4, 8 and 16-way versions. The 16-way has its own circuit board.","Arduino Nano, RS485, port expander","Working",1,"M3 6h18v12H3zM6 14h4l5-5M15 14h3M6 14v.1"]]],
+["events","Event games","#ffa656","Big screens, real buttons and a host with a microphone.",[
+["Kyk Wie Praat","Look Who's Talking: a TV game about kids for four lecterns, being rebuilt round by round from the original Visual Basic version.","Local server, lectern screens, buzzers","In progress",1,"M4 5h16v11h-8l-5 4v-4H4zM8 9h8M8 12h5"],
+["SmartQuiz","A quiz night on the venue's own Wi-Fi. Players answer on their phones, and music questions are made from the playlist.","Node.js, phones, big screen","In progress",0,"M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17v.1M12 2a10 10 0 1 0 .1 0"],
+["True/False buzzer quiz","Heats of ten players with two buttons each. Fast correct answers score more.","32-input Arduino button box","Built for an event",1,"M4 18h16v3H4zM6 18a6 6 0 0 1 12 0M12 12V9M7 5l1 2M17 5l-1 2M12 3v2"],
+["Image Match","Pictures pop up in pairs. Hit the button when they match, and pay for it when they don't.","Web page, one big button","Built",0,"M3 6h8v12H3zM13 6h8v12h-8zM5 14l2-3 2 3M15 14l2-3 2 3"],
+["Mission Timer","A superhero-themed start and stop timer with big buttons that can swap ends with the course.","Web page, physical buttons","Built for a client",0,"M12 6a8 8 0 1 0 .1 0M12 10v4l3 2M10 2h4M12 2v4"],
+["Spin City","Three wheels of fortune on one hub: cash, free play and extras, started and stopped in sequence.","Web page, J-Wheel interface","Working",1,"M12 2a10 10 0 1 0 .1 0M12 5.500a6.500 6.500 0 1 0 .1 0M12 9a3 3 0 1 0 .1 0M12 2v3.500M22 12h-3.500M2 12h3.500M12 18.500V22"],
+["Prize Wheel","A 12-segment spinning wheel in a single HTML file.","Web page","In progress",0,"M12 3a9 9 0 1 0 .1 0M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600L5.600 18.400"],
+["DROP IT!","Time your press to release a disk down through ten rows of pins into one of five prize boxes.","Web page, drop button","Working",0,"M12 2a2 2 0 1 0 .1 0M6 9v.1M12 9v.1M18 9v.1M9 13v.1M15 13v.1M3 17v4h18v-4M9 17v4M15 17v4"],
+["Roulette","A casino wheel in two presses: one spins the wheel, the next sends the ball the other way.","Web page","Built",0,"M12 2a10 10 0 1 0 .1 0M12 6a6 6 0 1 0 .1 0M12 10v4M10 12h4M18.500 8.500v.1"],
+["NAVIGATOR","A plane climbs and so does the money. Steer into bonus clouds, and bank before it blows up.","Web page","Built for a client",0,"M2 14l19-9-6 16-4-6zM11 15l10-10"],
+["The Swipe Show","A neon dating-show page: swipe headshots left or right with sound effects.","Web page","Built",0,"M7 4h10v16H7zM3 9l-2 3 2 3M21 9l2 3-2 3M12 15l-2.500-2.500a1.600 1.600 0 0 1 2.500-2 1.600 1.600 0 0 1 2.500 2z"],
+["RFID locker station","Six lockers, one lucky card. The right tag opens a door in a blaze of LEDs.","Arduino Nano, own circuit board, RFID","Working",1,"M3 3h18v18H3zM9 3v18M15 3v18M3 12h18M7 8v.1M13 8v.1M19 8v.1M7 17v.1M13 17v.1M19 17v.1"]]],
+["arcade","Arcade and picture games","#98dd6a","For the desktop, the phone and the whole family.",[
+["What Year?","Look at the picture and guess the year. The big-screen edition takes guesses from everyone's phones.","Web page, phones","Working",0,"M3 5h18v16H3zM3 10h18M8 2v5M16 2v5M8 15h8"],
+["Fact or Fable","A picture and a claim. True or false?","Big screen, phones","Built",0,"M3 13l4 4 6-9M15 9l6 6M21 9l-6 6"],
+["Maverick","Spot the odd one out.","Big screen, phones","Built",0,"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 13.500a3.500 3.500 0 1 0 .1 0"],
+["Name That Machine","A picture of a machine. What is it?","Big screen, phones","Built",0,"M12 8a4 4 0 1 0 .1 0M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"],
+["Where On Earth","Study the photo, then pin it on the map. Play solo, pass and play, or take the daily challenge.","Web page","Working",0,"M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12zM12 7.500a2.500 2.500 0 1 0 .1 0"],
+["Hillbilly Hunters","Duck hunting with attitude. Aim with a mouse on the desktop, or poke the ducks on a phone.","Web page, phone version","Working",0,"M12 4a8 8 0 1 0 .1 0M12 1v6M12 17v6M1 12h6M17 12h6"],
+["Fowl Play","The farmyard sister game. You are the farmer, the chickens are nervous, and the eggs have parachutes.","Web page, phone version","Built",0,"M4 9a8 6 0 0 1 16 0zM4 9l7 6M20 9l-7 6M12 14c-2 0-3 3-3 4.500a3 3 0 0 0 6 0C15 17 14 14 12 14z"],
+["Oom Gert's","Bier, Veerpyl en Kakpraat. Bar darts with 301, 501, Killer, Cricket and Round the Clock.","Web page","Working",0,"M11 5a8 8 0 1 0 8 8M11 9a4 4 0 1 0 4 4M11 13L21 3M17 3v4h4"],
+["Castleburn Trout","3D fly fishing in the Drakensberg with Meyrick, whose trout are always tiny. One of the flies is a hand grenade.","3D web page","Built",0,"M2 12c4-6 11-6 15 0-4 6-11 6-15 0zM17 12l5-4v8zM6 11v.1M10 8.500c1 2 1 5 0 7"],
+["Battleships","Two players, two phones and a modern navy.","Phone game","Working",0,"M2 15h20l-3 5H5zM6 15v-4h9v4M9 11V6M9 7h5M15 12h4"],
+["Footwork","A two-player dance game with arrows, dance pads and a penalty for foot-mashing.","Web page, home-made pad interface","Built",1,"M12 2l4 4h-2v4h-4V6H8zM12 22l4-4h-2v-4h-4v4H8zM2 12l4-4v2h3v4H6v2zM22 12l-4-4v2h-3v4h3v2z"],
+["Monty Hall simulator","Three doors and one stubborn piece of probability. Stick or switch?","Web page","Built",0,"M2 4h5v17H2zM9.500 4h5v17h-5zM17 4h5v17h-5zM5.500 13v.1M13 13v.1M20.500 13v.1"]]],
+["simulators","Simulators","#7dcfff","The scenery moves because you do.",[
+["Coast pass ride","A 3D road for a bicycle on an exercise mount. Speed and steering come in, and the hills send eight levels of effort back.","3D web page, WebSerial","In progress",1,"M6 13a4 4 0 1 0 .1 0M18 13a4 4 0 1 0 .1 0M6 17l4-8h6l2 8M10 9l3 8h-7M13 17l3-8M15 6h3M9 7h3"],
+["Lake and river row","Links to a Concept2 rowing machine, with a choice of lakes and rivers and ripples off the oars.","3D web page, rowing machine","Built",0,"M2 14h20c-2 3-5 4-10 4s-8-1-10-4zM12 14L5 4M12 14l7-10M2 21c2-1.500 4-1.500 6 0s4 1.500 6 0 4-1.500 8 0"],
+["Buddy Box","Fly a 3D model aeroplane with a real R/C transmitter, read through the sound card.","3D web page, R/C transmitter","In progress",0,"M4 9h16v12H4zM12 9V2M8 13a2 2 0 1 0 .1 0M16 13a2 2 0 1 0 .1 0M10 19h4"]]],
+["gps","GPS, road and weather","#d9b0ff","A cheap GPS receiver doing expensive jobs.",[
+["GPS Speedometer","Times 0-100 km/h, the 1/4 mile and braking, with run graphs and PDF reports. There is also a vintage edition in leagues per fortnight.","Phone, tablet, laptop with USB GPS","Working",0,"M3 18a10 10 0 1 1 18 0M12 15l5-6M12 14a1.500 1.500 0 1 0 .1 0M6 13v.1M12 7v.1"],
+["CarTest Nano","The speedometer in a box. It spots each acceleration or braking run, logs it and beeps.","Arduino Nano, GPS, SD card, OLED","In progress",1,"M3 14l2-6h12l3 6v4H3zM7 18a1.500 1.500 0 1 0 .1 0M16 18a1.500 1.500 0 1 0 .1 0M5 13h14M9 4h6"],
+["Test Track","A lap timer that learns a circuit in one slow lap, then compares corner speeds and g-forces on every lap after it.","Phone, tablet, laptop with USB GPS","Working",0,"M5 21V3M5 4h14v9H5M9.500 4v9M14 4v9M5 8.500h14"],
+["GPS Street Map","A street-level map that follows you, with snapshots that keep your path.","Laptop with USB GPS, tablet","Working",0,"M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"],
+["Flight Weather Map","Aviation weather for any point on the map. It can key a radio and speak the briefing to pilots near a small airfield.","Open-Meteo, Arduino radio relay","Working",1,"M7 17h10a4 4 0 0 0 0-8 6 6 0 0 0-11-1 4.500 4.500 0 0 0 1 9zM9 20v1M13 20v1M17 20v1"],
+["Route Weather Planner","Pick a start and an end. It works out the route, the weather along it and where it gets dark.","Web page","Working",0,"M5 17a2.500 2.500 0 1 0 .1 0M19 3a2.500 2.500 0 1 0 .1 0M7.500 19.500H16a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7.500"],
+["Boat speed control","Holds a competition boat at an exact speed by GPS.","GPS, throttle output","On hold",1,"M2 15h19l-3 5H6zM6 15l3-6h5l2 6M2 22h20M17 6h5M19 3l3 3-3 3"]]],
+["instruments","Instruments and workshop","#cfd8d4","For the bench, and for making the other projects.",[
+["Fluke 289 CalcMeter","Live meter readings and a scientific calculator as one on-screen instrument.","Web page, optical USB cable","Working",1,"M6 2h12v20H6zM8.500 5h7v4h-7zM12 12a3 3 0 1 0 .1 0M12 15l1.500-2M9 20v.1M15 20v.1"],
+["FLUTE CM-389 CalcMeter","A new product idea: a handheld multimeter with the calculator built in. The simulator runs in a browser.","Web page simulator","Concept",0,"M5 2h14v20H5zM8 5h8v4H8zM8 13v.1M12 13v.1M16 13v.1M8 16v.1M12 16v.1M16 16v.1M8 19v.1M12 19v.1M16 19v.1"],
+["Electronic Workbench","Lay out circuits like slides: real-looking parts on a cutting mat, tidy right-angled wires, and builds that draw themselves.","Single HTML file","Working",0,"M3 4h7v7H3zM14 13h7v7h-7zM10 7.500h7.500V13M6.500 11v5.500H14"],
+["Slice Designer","Draws wheel wedges to exact measurements, so a new brief means new artwork in minutes.","Web page","Built",0,"M12 21L3 6c5-4 13-4 18 0zM5 9.500c4-3 10-3 14 0"]]],
+["home","At home","#ffb0ce","For the lounge, the family and a rainy afternoon.",[
+["Web Radio","Internet radio with stations picked by genre.","Web page","Live",0,"M3 9h18v12H3zM6 9l11-6M8 12a3 3 0 1 0 .1 0M14 13h4M14 17h4","https://radio-jules.vercel.app"],
+["IOK","A phone app that checks you're OK. Miss a check-in, take a fall or press EMERGENCY, and it texts someone for you.","Android app","In progress",0,"M12 21C5 16 2 12 2 8.500A5 5 0 0 1 12 6a5 5 0 0 1 10 2.500C22 12 19 16 12 21zM8 11l3 3 5-5"],
+["Storyteller","Opens an EPUB or PDF book and reads it aloud in a voice you choose.","Web page","In progress",0,"M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zM12 6v14"],
+["The Grysbok Gang","Eleven mystery stories for teenagers, set in the Cape and Overberg.","Book, PDF and EPUB","Written",0,"M5 3h14v18H7a2 2 0 0 1-2-2zM5 19a2 2 0 0 1 2-2h12M9 7h6M9 10h4"]]]
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+$("groups").innerHTML=G.map(([id,name,col,sub,list])=>`<section class="grp" id="${id}" style="--w:${col}"><div class="in"><div class="hd"><div class="plug" aria-hidden="true"><i></i><b></b><u></u></div><h2>${esc(name)}</h2><p>${esc(sub)}</p></div><ul class="list">${list.map(([n,d,t,s,h,p,l])=>`<li data-h="${h}" data-s="${esc((n+" "+d+" "+t+" "+s+" "+name).toLowerCase())}"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${p}"/></svg></div><div><h3>${esc(n)}</h3><p>${esc(d)}</p><p class="t"><b>${esc(s)}.</b> ${esc(t)}.</p>${l?`<p><a href="${esc(l)}" target="_blank" rel="noopener">Listen now</a></p>`:""}</div></li>`).join("")}</ul></div></section>`).join("");
+
+const items=[...document.querySelectorAll(".list li")],secs=[...document.querySelectorAll(".grp")];
+$("total").textContent=items.length;
+const filter=()=>{
+  const w=$("q").value.toLowerCase().trim().split(/\s+/).filter(Boolean),h=$("hw").checked;let n=0;
+  items.forEach(i=>{const ok=w.every(x=>i.dataset.s.includes(x))&&(!h||i.dataset.h==="1");i.hidden=!ok;n+=ok});
+  secs.forEach(s=>{s.hidden=!s.querySelector("li:not([hidden])")});
+  $("none").hidden=n>0;
+  $("count").textContent=n===items.length?n+" projects":n+" of "+items.length;
+};
+$("q").addEventListener("input",filter);$("hw").addEventListener("change",filter);filter();
+
+// Following a wire always shows the whole group, even if a filter was hiding it
+document.querySelectorAll(".bench a").forEach(a=>a.addEventListener("click",()=>{$("q").value="";$("hw").checked=false;filter()}));
+
+let d="";for(let i=0;i<64;i++){const a=5+24*Math.abs(Math.sin(i*.21)*Math.cos(i*1.7))+(i%4?0:5);d+=`M${28+i*4.8} ${62-a}V${62+a}`}
+$("wave").setAttribute("d",d);
+
+const root=document.documentElement,lab=$("full").querySelector("span");
+const goFull=root.requestFullscreen||root.webkitRequestFullscreen,isFull=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const leave=()=>{const f=document.exitFullscreen||document.webkitExitFullscreen;if(isFull()&&f)Promise.resolve(f.call(document)).catch(()=>{})};
+$("full").addEventListener("click",()=>{
+  if(isFull())return leave();
+  const no=()=>{lab.textContent="Press F11 instead"};
+  if(!goFull)return no();
+  try{Promise.resolve(goFull.call(root)).catch(no)}catch(e){no()}
+});
+["fullscreenchange","webkitfullscreenchange"].forEach(e=>document.addEventListener(e,()=>{lab.textContent=isFull()?"Exit fullscreen":"Click to fullscreen"}));
+
+// QUIT: hiding the page stops every animation; then leave fullscreen and try to close the tab
+$("quit").addEventListener("click",()=>{leave();$("page").hidden=true;$("off").hidden=false;$("again").focus();try{window.close()}catch(e){}});
+$("again").addEventListener("click",()=>{$("off").hidden=true;$("page").hidden=false;scrollTo(0,0)});
+}
+</script>
+</body>
+</html>
